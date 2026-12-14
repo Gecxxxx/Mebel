@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <title>Приоритет</title>
+  <circle cx="60" cy="60" r="60" fill="#191916"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#c9a66b" stroke-width="3"/>
+  <path fill="#c9a66b" d="M31 32H89V37H82V84H89V89H63V84H70V38H50V84H57V89H31V84H38V37H31Z"/>
+</svg>

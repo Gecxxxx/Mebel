@@ -35,7 +35,8 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && !noindex && !ca
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(asset('dining.webp'), Astro.site || 'https://gecxxxx.github.io').href} />
-    <link rel="icon" type="image/png" href={asset('brand/prioritet-favicon.png')} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={href('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="120x120" href={href('favicon.png')} />
   </head>
   <body>
     <!-- Yandex.Metrika counter -->
@@ -63,7 +64,7 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && !noindex && !ca
     <Header current={current} client:load />
     <main id="content"><slot /></main>
     <footer class="full-footer">
-      <div class="footer-top"><div class="footer-brand"><a href={href()} class="footer-name" aria-label="Приоритет — на главную"><img class="footer-mark" src={asset('brand/prioritet-mark.png')} width="64" height="50" alt="" loading="lazy" /><span>ПРИОРИТЕТ</span></a><p>Семейное ателье мебели · Елец</p><span>С любовью к вам и своему делу</span></div><div><p class="eyebrow">МЕБЕЛЬ ДЛЯ ВАШЕГО ДОМА</p><nav aria-label="Разделы сайта">{navigation.slice(0, 4).map(([name, path]) => <a href={href(path)}>{name}</a>)}</nav></div><div><p class="eyebrow">ПОЛЕЗНО ЗНАТЬ</p><nav aria-label="Информация">{[['Как заказать', 'how-to-order/'], ['Материалы и фурнитура', 'materials/'], ['Доставка и оплата', 'delivery-payment/'], ['Гарантия и обращения', 'warranty/'], ['Вопросы и ответы', 'faq/']].map(([name, path]) => <a href={href(path)}>{name}</a>)}</nav></div><div class="footer-contact"><p class="eyebrow">БУДЕМ РАДЫ ВСТРЕЧЕ</p><a class="footer-phone" href={`tel:${business.tel}`}>{business.phone}</a>{business.places.map(place => <p>Елец, {place.address}</p>)}<a href={href('contacts/')} class="text-link">Адрес и часы работы <img class="icon" src={asset('icons/arrow-right.svg')} width="18" height="18" alt="" /></a></div></div>
+      <div class="footer-top"><div class="footer-brand"><a href={href()} class="footer-name">ПРИОРИТЕТ</a><p>Семейное ателье мебели · Елец</p><span>С любовью к вам и своему делу</span></div><div><p class="eyebrow">МЕБЕЛЬ ДЛЯ ВАШЕГО ДОМА</p><nav aria-label="Разделы сайта">{navigation.slice(0, 4).map(([name, path]) => <a href={href(path)}>{name}</a>)}</nav></div><div><p class="eyebrow">ПОЛЕЗНО ЗНАТЬ</p><nav aria-label="Информация">{[['Как заказать', 'how-to-order/'], ['Материалы и фурнитура', 'materials/'], ['Доставка и оплата', 'delivery-payment/'], ['Гарантия и обращения', 'warranty/'], ['Вопросы и ответы', 'faq/']].map(([name, path]) => <a href={href(path)}>{name}</a>)}</nav></div><div class="footer-contact"><p class="eyebrow">БУДЕМ РАДЫ ВСТРЕЧЕ</p><a class="footer-phone" href={`tel:${business.tel}`}>{business.phone}</a>{business.places.map(place => <p>Елец, {place.address}</p>)}<a href={href('contacts/')} class="text-link">Адрес и часы работы <img class="icon" src={asset('icons/arrow-right.svg')} width="18" height="18" alt="" /></a></div></div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} Ателье мебели «Приоритет»</span><a href={href('privacy/')}>Конфиденциальность</a><a href="https://vk.com/prioritet12" target="_blank" rel="noreferrer">Мы ВКонтакте</a></div>
     </footer>
     {!canonicalPath && isPromotionPage(Astro.url.pathname, import.meta.env.BASE_URL) && <PromotionPopup client:load />}
