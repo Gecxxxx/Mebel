@@ -68,6 +68,10 @@ The public domain is `https://prioritetmebel48.ru`. Browser forms use the VPS `/
 
 The owner requested Yandex Metrika counter `114121807` on 7 November 2026. It is loaded once per page in the shared Base layout, with the supplied Webvisor/clickmap/link/bounce/dataLayer settings and noscript fallback. Preserve `ym-disable-keys` on inquiry/quiz text inputs and textarea, and the analytics disclosure on the privacy page.
 
+## Logo and showroom, 14 December 2026
+
+The owner requested a new logo and keeping only the Koroleva showroom. The current address is Елец, Королева, 1; use its existing phone, opening hours and coordinates from `business.places`. Do not restore Alexandrovskaya as a current location or show its facade as the entrance to Koroleva. The supplied interior photographs remain atelier photographs; keep their original source provenance. The new transparent gold crest and favicon are in `public/assets/brand/`, with the ImageGen prompts and provenance in `src/data/brand-mark-provenance.json`.
+
 VPS website publication is documented in `deployment/vps/README.md`. nginx serves `/var/www/prioritet/current`; keep atomic releases and rollback snapshots. The provider hostname also previews the website and is an explicitly allowed fifth CORS origin on both gateway and Sites. The user will change DNS themselves: do not mutate DNS records without a later request. The initial TLS bootstrap waits for real DNS/HTTP readiness, then installs separate apex/www certificates and disables itself. Preserve the existing certbot renewal timer and all unrelated nginx hosts. A GitHub push updates previews, not the VPS; use a separate verified production release for VPS changes.
 
 ## Marketing materials approved on 6 November 2026
