@@ -2,7 +2,9 @@
 import Header from '../components/Header.jsx';
 import PromotionPopup from '../components/PromotionPopup.jsx';
 import { isPromotionPage } from '../lib/promotion-state.js';
-import { href, asset } from '../lib/urls.js';
+import { href, asset, photoSrc } from '../lib/urls.js';
+import { localPages } from '../data/seo.js';
+import { structuredData } from '../lib/structured-data.js';
 import { business, navigation } from '../data/site.js';
 import '../prototype.css';
 import '../styles.css';
@@ -13,8 +15,12 @@ import '../home-photos.css';
 import '../warmth.css';
 import '../client-revisions.css';
 import '../promotions.css';
-const { title = 'Семейное ателье мебели в Ельце', description = 'Кухни и мебель по индивидуальным размерам, столы и стулья. Подбор материалов и сопровождение до установки. Ателье мебели Приоритет, Елец.', current = '', noindex = false, canonicalPath } = Astro.props;
-const pageTitle = `${title} — Приоритет`;
+const { page, title, current = '', noindex = false, canonicalPath } = Astro.props;
+const local = noindex ? undefined : localPages[page?.path ?? ''];
+const pageTitle = local?.title || `${title} — Приоритет`;
+const description = local?.description || Astro.props.description || localPages[''].description;
+const cover = page?.service?.photo || page?.project?.cover;
+const image = new URL(cover ? photoSrc(cover) : asset(page?.product?.images[0] || 'dining.webp'), Astro.site || 'https://gecxxxx.github.io').href;
 const canonical = new URL(canonicalPath ? href(canonicalPath) : Astro.url.pathname, Astro.site || 'https://gecxxxx.github.io').href;
 const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && !noindex && !canonicalPath && !/\/(?:request|privacy)\/?$/.test(Astro.url.pathname);
 ---
@@ -34,7 +40,8 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && !noindex && !ca
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(asset('dining.webp'), Astro.site || 'https://gecxxxx.github.io').href} />
+    <meta property="og:image" content={image} />
+    {indexable && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData(page, new URL(href(), Astro.site).href, canonical, pageTitle, image)).replaceAll('<', '\\u003c')} />}
     <link rel="icon" type="image/svg+xml" sizes="any" href={href('favicon.svg')} />
     <link rel="icon" type="image/png" sizes="120x120" href={href('favicon.png')} />
   </head>

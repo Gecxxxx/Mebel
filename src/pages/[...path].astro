@@ -13,18 +13,18 @@ import ContactBanner from '../components/ContactBanner.astro';
 import LegacyRedirect from '../components/LegacyRedirect.astro';
 import { routes } from '../data/routes.js';
 import { categories, business } from '../data/site.js';
-import products from '../data/products.js';
+import { relatedModels } from '../data/catalog-pages.js';
 import { href } from '../lib/urls.js';
 export function getStaticPaths() { return routes.map(page => ({ params: { path: page.path }, props: { page } })); }
 const { page } = Astro.props;
 const product = page.product;
 const category = product && categories.find(c => c.slug === product.category);
-const related = product ? products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3) : [];
+const related = product ? relatedModels(product) : [];
 ---
-<Base title={page.title} description={page.intro} current={page.section} canonicalPath={page.destination}>
+<Base page={page} title={page.title} description={page.intro} current={page.section} canonicalPath={page.destination}>
   {page.type === 'redirect' && <LegacyRedirect destination={page.destination} />}
   {page.type === 'service' && <ServicePage service={page.service} path={page.path} />}
-  {page.type === 'catalog' && <CatalogPage category={page.category} />}
+  {page.type === 'catalog' && <CatalogPage category={page.category} pageNumber={page.pageNumber} />}
   {page.type === 'projects' && <ProjectsPage />}
   {page.type === 'project' && <ProjectPage project={page.project} />}
   {page.type === 'info' && <InfoPage page={page.page} />}

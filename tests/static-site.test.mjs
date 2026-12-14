@@ -136,3 +136,60 @@ test('work albums label project and before-installation images, while About and 
   assert.ok(warranty.includes('Мебель надлежащего качества'));
   assert.ok(warranty.includes('не ограничивает права покупателя при обнаружении недостатков'));
 });
+
+test('all sitemap pages are linked in static HTML and local landing pages have distinct metadata', async () => {
+  const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]));
+  const paths = new Set(urls.map(u => u.pathname));
+  assert.equal(paths.size, urls.length);
+  const reachable = new Set([base]);
+  const titles = new Set(), descriptions = new Set();
+  const production = index.includes('name="robots" content="index,follow"');
+  const local = ['', 'kuhni/', 'korpusnaya-mebel/', 'korpusnaya-mebel/shkafy/', 'korpusnaya-mebel/garderobnye/', 'contacts/', 'stoly-i-stulya/'];
+  for (const current of reachable) {
+    const route = current.slice(base.length);
+    const html = await readFile(path.join(root, route, 'index.html'), 'utf8');
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const description = html.match(/name="description" content="([^"]+)"/)[1];
+    if (local.includes(route)) assert.match(title, /Елец|Ельце/, current);
+    assert.ok(!titles.has(title), 'Duplicate title at ' + current);
+    assert.ok(!descriptions.has(description), 'Duplicate description at ' + current);
+    titles.add(title); descriptions.add(description);
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
+    assert.equal(new URL(canonical).pathname, current);
+    const json = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s);
+    if (production) {
+      assert.ok(json, current);
+      const graph = JSON.parse(json[1])['@graph'];
+      const shop = graph.find(node => node['@type'] === 'FurnitureStore');
+      assert.equal(shop.url, 'https://prioritetmebel48.ru/');
+      assert.equal(shop.address.streetAddress, 'ул. Королева, 1');
+      assert.equal(shop.address.addressLocality, 'Елец');
+      assert.equal(shop.openingHoursSpecification[0].opens, '10:00');
+      if (route) {
+        const trail = graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement;
+        assert.equal(trail.at(-1).item, canonical);
+        assert.ok(trail.every(crumb => paths.has(new URL(crumb.item).pathname)));
+      }
+    }
+    for (const [,link] of html.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/g)) {
+      if (!link.startsWith(base)) continue;
+      const pathname = new URL(link, canonical).pathname;
+      if (paths.has(pathname)) reachable.add(pathname);
+    }
+  }
+  assert.deepEqual([...paths].filter(p => !reachable.has(p)), []);
+});
+
+test('each model appears exactly once across the numbered pages of the full listing', async () => {
+  const data = JSON.parse(await readFile('src/data/catalog.json', 'utf8'));
+  const expected = data.map(p => base + 'stoly-i-stulya/' + p.category + '/' + p.slug + '/');
+  const found = [];
+  const catalog = path.join(root, 'stoly-i-stulya');
+  for (const dir of ['', ...(await readdir(path.join(catalog, 'page'))).map(n => 'page/' + n)]) {
+    const html = await readFile(path.join(catalog, dir, 'index.html'), 'utf8');
+    assert.match(html, /aria-label="Страницы каталога"/);
+    for (const [,link] of html.matchAll(/<div class="catalog-card-image"><a href="([^"]+)"/g)) found.push(link);
+  }
+  assert.deepEqual(found.sort(), expected.sort());
+});

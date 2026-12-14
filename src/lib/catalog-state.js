@@ -1,3 +1,4 @@
+export const pageSize = 18;
 export const emptyFilters = { search: '', brand: '', sort: 'recommended', onlySaved: false };
 const sorts = ['recommended', 'name'];
 export function readFilters(query, brands) {

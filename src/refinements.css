@@ -234,3 +234,27 @@ body:has(.gallery-lightbox[open]) { overflow: hidden; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .button:hover, .text-link:hover .icon, .catalog-card-image:hover > a > img, .project-index-image:hover > img, .next-project-image:hover img { transform: none; }
 }
+
+/* Linked service names and ordinary HTML navigation alongside the interactive catalog. */
+.hero-description a, .album-links a {
+  text-decoration: underline;
+  text-decoration-color: #957d55;
+  text-underline-offset: .22em;
+}
+.hero-description a:hover, .album-links a:hover { color: var(--gold-light); }
+.case-story .case-service { display: flex; width: fit-content; margin: 22px 0; }
+.service-hero .service-examples-link { display: flex; width: fit-content; margin: 22px 0 0 var(--gutter); }
+#project-examples-title { scroll-margin-top: 90px; }
+.album-links { display: flex; flex-wrap: wrap; gap: 14px 26px; padding: 26px var(--gutter) 0; color: var(--muted); line-height: 1.5; font-size: 14px; }
+.catalog-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; }
+.catalog-pages a {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px;
+  font-size: 14px; border: 1px solid #69604b; font-variant-numeric: tabular-nums;
+}
+.catalog-pages a:is(:hover, :focus-visible) { border-color: var(--gold-light); }
+.catalog-pages a[aria-current] { background: var(--gold-light); color: #191916; }
+@media (max-width: 600px) {
+  .service-hero .service-examples-link { margin-left: 24px; }
+  .catalog-pages { max-width: 260px; margin-inline: auto; }
+  .album-links { font-size: 13px; }
+}
